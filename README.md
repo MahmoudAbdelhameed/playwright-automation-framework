@@ -1,8 +1,8 @@
-# Toolshop E2E — TypeScript + Playwright
+# Playwright Automation Framework — TypeScript + Playwright
 
 A portfolio-oriented UI and API automation framework for [Practice Software Testing](https://practicesoftwaretesting.com/).
 
-> **Status:** Framework scaffold and first test slice implemented. The live target was researched, but live browser/API execution was unavailable in the build environment. Review `docs/API-RECONNAISSANCE.md` and complete the first-run verification before describing the suite as passing.
+> **Status:** Live smoke coverage is implemented and verified across Chromium, Firefox, and WebKit. The authenticated valid-login test remains opt-in and skips unless dedicated GitHub Actions secrets are configured.
 
 ## What this repository demonstrates
 
@@ -18,7 +18,7 @@ A portfolio-oriented UI and API automation framework for [Practice Software Test
 ## Quick start
 
 ```bash
-npm install
+npm ci
 npx playwright install
 cp .env.example .env
 npm run typecheck
@@ -27,7 +27,7 @@ npm test
 npm run report
 ```
 
-After the first `npm install`, commit `package-lock.json` so CI installs are reproducible.
+CI uses `npm ci` with the committed lockfile for reproducible installs.
 
 ## Commands
 
@@ -96,7 +96,7 @@ Optional authenticated tests require GitHub Actions secrets `E2E_USER_EMAIL` and
 ## Next implementation increments
 
 1. Complete live DOM and OpenAPI verification.
-2. Add product detail and search-result assertions based on confirmed selectors.
+2. Add product detail and search-result assertions.
 3. Add cart tests with isolated data or deterministic cleanup.
 4. Add authenticated profile/favorites tests using a dedicated account.
 5. Pin the OpenAPI specification and introduce generated types or full schema validation.
